@@ -43,21 +43,23 @@ Prototype d'application e-commerce développé en PHP 8 natif avec base de donn�
 
 ```text
 minishop/
-├── assets/
-│   └── style.css          # Feuille de style (thèmes clair et sombre)
-├── config/
-│   └── db.php             # Connexion centralisée PDO avec gestion des exceptions
-├── includes/
-│   └── functions.php      # Fonctions métier, accès PDO, formatage, cookies et sécurité
-├── index.php              # Catalogue, recherche, thème et derniers produits consultés
-├── product.php            # Détail d'un produit et mise à jour de l'historique récent
-├── cart.php               # Gestion du panier en session et validation de commande (transaction)
-├── orders.php             # Historique des commandes de l'utilisateur connecté
-├── admin.php              # CRUD des produits réservé aux administrateurs
-├── login.php              # Connexion utilisateur + option « Se souvenir de mon e-mail »
-├── register.php           # Inscription utilisateur avec hachage de mot de passe
-├── logout.php             # Déconnexion et destruction complète de la session
-├── minishop.sql           # Script SQL de création des tables et données de test
+├── database/
+│   └── minishop.sql       # Script SQL de création des tables et données de test
+├── src/
+│   ├── assets/
+│   │   └── style.css      # Feuille de style (thèmes clair et sombre)
+│   ├── config/
+│   │   └── db.php         # Connexion centralisée PDO avec gestion des exceptions
+│   ├── includes/
+│   │   └── functions.php  # Fonctions métier, accès PDO, formatage, cookies et sécurité
+│   ├── index.php          # Catalogue, recherche, thème et derniers produits consultés
+│   ├── product.php        # Détail d'un produit et mise à jour de l'historique récent
+│   ├── cart.php           # Gestion du panier en session et validation de commande (transaction)
+│   ├── orders.php         # Historique des commandes de l'utilisateur connecté
+│   ├── admin.php          # CRUD des produits réservé aux administrateurs
+│   ├── login.php          # Connexion utilisateur + option « Se souvenir de mon e-mail »
+│   ├── register.php       # Inscription utilisateur avec hachage de mot de passe
+│   └── logout.php         # Déconnexion et destruction complète de la session
 └── README.md              # Documentation du projet
 ```
 
