@@ -82,7 +82,7 @@ function isAdmin(): bool
 // Récupère tous les produits ou filtre par mot-clé (insensible à la casse)
 function getProducts(PDO $pdo, string $keyword = ''): array
 {
-   if ($keyword !== '') {
+    if ($keyword !== '') {
     $kw = '%' . mb_strtolower($keyword, 'UTF-8') . '%';
     $sql = 'SELECT * FROM products WHERE LOWER(name) LIKE :kw1 OR LOWER(description) LIKE :kw2 ORDER BY id DESC';
     $stmt = $pdo->prepare($sql);
