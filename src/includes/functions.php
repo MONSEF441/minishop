@@ -83,11 +83,15 @@ function isAdmin(): bool
 function getProducts(PDO $pdo, string $keyword = ''): array
 {
     if ($keyword !== '') {
-        $sql = 'SELECT * FROM products WHERE LOWER(name) LIKE LOWER(:kw) OR LOWER(description) LIKE LOWER(:kw) ORDER BY id DESC';
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute(['kw' => '%' . $keyword . '%']);
-        return $stmt->fetchAll();
-    }
+    $kw = '%' . mb_strtolower($keyword, 'UTF-8') . '%';
+    $sql = 'SELECT * FROM products WHERE LOWER(name) LIKE :kw1 OR LOWER(description) LIKE :kw2 ORDER BY id DESC';
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        'kw1' => $kw,
+        'kw2' => $kw,
+    ]);
+    return $stmt->fetchAll();
+}
 
     $stmt = $pdo->query('SELECT * FROM products ORDER BY id ASC');
     return $stmt->fetchAll();
